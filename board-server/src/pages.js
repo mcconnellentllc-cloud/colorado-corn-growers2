@@ -242,6 +242,7 @@ function portalChrome(member, inner, active = '') {
     ${tab('/portal/members', 'members', 'Members')}
     ${tab('/portal/officials', 'officials', 'Officials')}
     ${tab('/portal/suggestions', 'suggestions', 'Suggestions')}
+    ${tab('/portal/letters', 'letters', 'Letters')}
     ${tab('/portal/handover', 'handover', 'Handover')}
     ${member.is_admin ? tab('/portal/admin', 'admin', 'Manage') : ''}
   </div></nav>
@@ -400,6 +401,7 @@ export function homePage(member, { notes = [], decisions = [] } = {}) {
     card('/portal/members', 'Members', 'Membership list &amp; sponsorship targets.'),
     card('/portal/officials', 'Officials', 'Colorado&rsquo;s delegation, agencies &amp; the trusted-source survey.'),
     card('/portal/suggestions', 'Suggestions', 'Legislation members want created or changed.'),
+    card('/portal/letters', 'Letters', 'Advocacy letters to revise and send.'),
     card('/portal/handover', 'Handover', 'Everything needed to run CCGA.'),
   ].join('');
 
@@ -943,4 +945,86 @@ export function suggestionsPage(member, suggestions = []) {
     </div>
     ${TS_SCRIPT}`;
   return portalChrome(member, inner, 'suggestions');
+}
+
+/* ---- Letters — advocacy letters to revise and send ---- */
+
+export function lettersPage(member, letters = [], { message } = {}) {
+  const STATUS_BADGE = { 'Pending': 'b-progress', 'Sent': 'b-done' };
+  const inp = (label, name, val) =>
+    `<div style="flex:1;min-width:180px;"><label for="${name}">${label}</label>
+      <input id="${name}" name="${name}" value="${esc(val || '')}"></div>`;
+
+  const card = (l) => {
+    const badge = `<span class="badge ${STATUS_BADGE[l.status] || 'b-ref'}">${esc(l.status)}</span>`;
+    const mailto = `mailto:${encodeURIComponent(l.recipient_email || '')}`
+      + `?subject=${encodeURIComponent(l.subject || '')}&body=${encodeURIComponent(l.body || '')}`;
+    const del = member.is_admin
+      ? `<form method="POST" action="/portal/letters/delete" style="margin:0;" onsubmit="return confirm('Delete this letter?');">
+           <input type="hidden" name="id" value="${esc(l.id)}"><button class="note-del" type="submit">delete</button></form>` : '';
+    return `<div class="card" id="L${esc(l.id)}">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem;">
+        <h2 style="font-size:1.12rem;margin:0;">${esc(l.title)}</h2>${badge}
+      </div>
+      <form method="POST" action="/portal/letters/edit" style="margin-top:.8rem;">
+        <input type="hidden" name="id" value="${esc(l.id)}">
+        ${inp('Title', 'title', l.title)}
+        <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.7rem;">
+          ${inp('Send to (email)', 'recipient_email', l.recipient_email)}
+          ${inp('Email subject', 'subject', l.subject)}
+        </div>
+        <div style="margin-top:.7rem;">${inp('Goes to / note', 'recipient', l.recipient)}</div>
+        <div style="margin-top:.7rem;"><label for="body-${esc(l.id)}">The letter &mdash; revise here, then Save</label>
+          <textarea id="body-${esc(l.id)}" name="body" rows="16" style="font-family:'Segoe UI',Arial,sans-serif;font-size:.95rem;line-height:1.5;">${esc(l.body)}</textarea></div>
+        <div style="margin-top:.8rem;display:flex;gap:.6rem;flex-wrap:wrap;align-items:center;">
+          <button class="btn" type="submit">Save changes</button>
+          <button type="button" class="btn ghost" style="padding:.6rem 1rem;" onclick="ccCopy('${esc(l.id)}',this)">Copy letter</button>
+          <a class="btn ghost" style="padding:.6rem 1rem;" href="${mailto}">Email it &rarr;</a>
+        </div>
+      </form>
+      <div style="margin-top:.7rem;display:flex;gap:.9rem;flex-wrap:wrap;align-items:center;font-size:.85rem;color:#8c867b;">
+        <form method="POST" action="/portal/letters/status" style="margin:0;">
+          <input type="hidden" name="id" value="${esc(l.id)}">
+          <input type="hidden" name="status" value="${l.status === 'Sent' ? 'Pending' : 'Sent'}">
+          <button class="btn ghost sm" style="padding:.3rem .7rem;font-size:.8rem;">${l.status === 'Sent' ? 'Reopen (mark pending)' : 'Mark as sent'}</button></form>
+        <span>Updated <time class="ts" datetime="${esc(l.updated_at)}">${esc(l.updated_at)}</time></span>
+        ${del ? `<span style="margin-left:auto;">${del}</span>` : ''}
+      </div>
+    </div>`;
+  };
+
+  const pending = letters.filter((l) => l.status !== 'Sent');
+  const sent = letters.filter((l) => l.status === 'Sent');
+
+  const newForm = `<details class="compose"><summary>New letter</summary><div class="compose-body">
+    <form method="POST" action="/portal/letters">
+      ${inp('Title', 'title', '')}
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:.7rem;">
+        ${inp('Send to (email)', 'recipient_email', '')}
+        ${inp('Email subject', 'subject', '')}
+      </div>
+      <div style="margin-top:.7rem;"><label for="n-body">Letter text</label>
+        <textarea id="n-body" name="body" rows="8" required placeholder="Paste or write the letter&hellip;"></textarea></div>
+      <div style="margin-top:.7rem;"><button class="btn" type="submit">Add letter</button></div>
+    </form></div></details>`;
+
+  const inner = `
+    ${message ? `<p style="color:#334539;font-weight:600;margin-bottom:1rem;">${esc(message)}</p>` : ''}
+    <div class="note"><b>Letters.</b> Advocacy and support letters the board can revise right here and send.
+      <b>Copy letter</b> puts the text on your clipboard; <b>Email it</b> opens your mail app addressed and ready.
+      Mark a letter <b>Sent</b> when it goes out.</div>
+    ${newForm}
+    <div class="sec-label">Pending &mdash; not yet sent</div>
+    ${pending.length ? pending.map(card).join('') : '<div class="room-empty">Nothing pending.</div>'}
+    ${sent.length ? `<div class="sec-label" style="margin-top:1.6rem;">Sent</div>${sent.map(card).join('')}` : ''}
+    <script>
+      function ccCopy(id, btn){
+        var t=document.getElementById('body-'+id); if(!t)return;
+        var done=function(){var o=btn.textContent;btn.textContent='Copied \\u2713';setTimeout(function(){btn.textContent=o;},1500);};
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t.value).then(done,function(){t.select();document.execCommand('copy');done();});}
+        else{t.select();document.execCommand('copy');done();}
+      }
+    </script>
+    ${TS_SCRIPT}`;
+  return portalChrome(member, inner, 'letters');
 }
