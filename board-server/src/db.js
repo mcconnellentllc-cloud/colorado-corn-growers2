@@ -167,6 +167,40 @@ export function suggestionCount(db) {
   return db.prepare('SELECT COUNT(*) AS n FROM suggestions').get().n;
 }
 
+/* ---- letters (advocacy / support letters) ---- */
+
+export function addLetter(db, { ref = null, title, recipient = null, recipientEmail = null, subject = null, body, status = 'Pending', updatedBy = null }) {
+  const id = uuid();
+  db.prepare('INSERT INTO letters (id, ref, title, recipient, recipient_email, subject, body, status, updated_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)')
+    .run(id, ref, title, recipient, recipientEmail, subject, body, status, updatedBy);
+  return id;
+}
+
+export function listLetters(db, limit = 500) {
+  return db.prepare("SELECT * FROM letters ORDER BY CASE status WHEN 'Pending' THEN 0 ELSE 1 END, updated_at DESC").all().slice(0, limit);
+}
+
+export function getLetter(db, id) {
+  return db.prepare('SELECT * FROM letters WHERE id = ?').get(id) ?? null;
+}
+
+export function getLetterByRef(db, ref) {
+  return db.prepare('SELECT * FROM letters WHERE ref = ?').get(ref) ?? null;
+}
+
+export function updateLetter(db, id, { title, recipient, recipientEmail, subject, body, updatedBy }) {
+  db.prepare('UPDATE letters SET title = ?, recipient = ?, recipient_email = ?, subject = ?, body = ?, updated_by = ?, updated_at = ? WHERE id = ?')
+    .run(title, recipient, recipientEmail, subject, body, updatedBy, nowIso(), id);
+}
+
+export function setLetterStatus(db, id, status) {
+  db.prepare('UPDATE letters SET status = ?, updated_at = ? WHERE id = ?').run(status, nowIso(), id);
+}
+
+export function deleteLetter(db, id) {
+  db.prepare('DELETE FROM letters WHERE id = ?').run(id);
+}
+
 /* ---- audit ---- */
 
 export function audit(db, { actorEmail = null, action, detail = null, ip = null }) {

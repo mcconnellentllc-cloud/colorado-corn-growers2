@@ -117,6 +117,22 @@ CREATE TABLE IF NOT EXISTS suggestions (
 );
 CREATE INDEX IF NOT EXISTS idx_suggestions_created ON suggestions(created_at);
 
+-- Advocacy / support letters the board can revise in the portal and send.
+-- Body is board-authored plain text (shown with line breaks preserved, escaped).
+CREATE TABLE IF NOT EXISTS letters (
+  id              TEXT PRIMARY KEY,
+  ref             TEXT,                 -- stable key for seeded letters (e.g. "clip-ccga")
+  title           TEXT NOT NULL,
+  recipient       TEXT,                 -- who it goes to (e.g. "AgriLogic — for the RMA/FCIC submission")
+  recipient_email TEXT,                 -- where to email it
+  subject         TEXT,                 -- email subject line
+  body            TEXT NOT NULL,        -- the letter text
+  status          TEXT NOT NULL DEFAULT 'Pending',  -- Pending / Sent
+  updated_by      TEXT,
+  updated_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now')),
+  created_at      TEXT NOT NULL DEFAULT (strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+);
+
 CREATE TABLE IF NOT EXISTS audit_log (
   id          TEXT PRIMARY KEY,
   actor_email TEXT,

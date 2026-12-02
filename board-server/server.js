@@ -13,7 +13,9 @@ import {
   addMember, listMembership, updateMemberStage, deleteMember,
   addSurveyResponse, listSurveyResponses, deleteSurveyResponse, surveyStats,
   addSuggestion, listSuggestions, deleteSuggestion,
+  addLetter, listLetters, getLetter, updateLetter, setLetterStatus, deleteLetter,
 } from './src/db.js';
+import { seedLetters } from './src/letters-seed.js';
 import { officeByKey, OFFICIALS } from './src/officials.js';
 import { LISTS, toCsv } from './src/contacts.js';
 import { pushToAirtable } from './src/airtable.js';
@@ -31,6 +33,7 @@ import {
   homePage, boardRoomPage, decisionsPage, issuesPage, handoverPage,
   officialsPage, publicSurveyPage, surveyThanksPage,
   suggestPage, suggestThanksPage, suggestionsPage,
+  lettersPage,
 } from './src/pages.js';
 
 const PORT = Number(process.env.PORT) || 3000;
@@ -66,6 +69,8 @@ if (memberCount(db) === 0 && process.env.BOOTSTRAP_ADMIN_EMAIL) {
 
 // Load the board documents that ship with the code (encrypted bundle).
 loadBoardDocuments(db);
+// Seed the starter advocacy letters (idempotent; never clobbers board edits).
+seedLetters(db);
 
 /* ---- helpers ---- */
 
@@ -393,6 +398,66 @@ const server = createServer(async (req, res) => {
       deleteSuggestion(db, formField(await readBody(req), 'id'));
       audit(db, { actorEmail: s.member.email, action: 'suggestion.delete', ip: clientIp(req) });
       return redirect(res, '/portal/suggestions');
+    }
+
+    // Letters — advocacy letters to revise and send. Any signed-in member.
+    if (req.method === 'GET' && path === '/portal/letters') {
+      const s = currentSession(req);
+      if (!s) return redirect(res, '/');
+      const saved = url.searchParams.get('saved');
+      const message = saved === '1' ? 'Letter saved.' : saved === 'sent' ? 'Marked as sent.' : saved === 'new' ? 'Letter added.' : null;
+      return send(res, 200, lettersPage(s.member, listLetters(db), { message }));
+    }
+    if (req.method === 'POST' && path === '/portal/letters') {
+      const s = currentSession(req);
+      if (!s) return redirect(res, '/');
+      const f = await readBody(req);
+      const title = (formField(f, 'title') || '').trim();
+      const body = (formField(f, 'body') || '').trim();
+      if (title && body) {
+        addLetter(db, {
+          title: title.slice(0, 300), body: body.slice(0, 60000),
+          recipientEmail: (formField(f, 'recipient_email') || '').trim().slice(0, 200) || null,
+          subject: (formField(f, 'subject') || '').trim().slice(0, 300) || null,
+          updatedBy: s.member.email,
+        });
+        audit(db, { actorEmail: s.member.email, action: 'letter.add', ip: clientIp(req) });
+      }
+      return redirect(res, '/portal/letters?saved=new');
+    }
+    if (req.method === 'POST' && path === '/portal/letters/edit') {
+      const s = currentSession(req);
+      if (!s) return redirect(res, '/');
+      const f = await readBody(req);
+      const id = formField(f, 'id');
+      if (getLetter(db, id)) {
+        updateLetter(db, id, {
+          title: (formField(f, 'title') || '').trim().slice(0, 300) || '(untitled)',
+          recipient: (formField(f, 'recipient') || '').trim().slice(0, 300) || null,
+          recipientEmail: (formField(f, 'recipient_email') || '').trim().slice(0, 200) || null,
+          subject: (formField(f, 'subject') || '').trim().slice(0, 300) || null,
+          body: (formField(f, 'body') || '').slice(0, 60000),
+          updatedBy: s.member.email,
+        });
+        audit(db, { actorEmail: s.member.email, action: 'letter.edit', detail: id, ip: clientIp(req) });
+      }
+      return redirect(res, '/portal/letters?saved=1');
+    }
+    if (req.method === 'POST' && path === '/portal/letters/status') {
+      const s = currentSession(req);
+      if (!s) return redirect(res, '/');
+      const f = await readBody(req);
+      const status = formField(f, 'status') === 'Sent' ? 'Sent' : 'Pending';
+      if (getLetter(db, formField(f, 'id'))) setLetterStatus(db, formField(f, 'id'), status);
+      return redirect(res, '/portal/letters?saved=sent');
+    }
+    if (req.method === 'POST' && path === '/portal/letters/delete') {
+      const s = currentSession(req);
+      if (!s) return redirect(res, '/');
+      if (!s.member.is_admin) return send(res, 403, noticePage('Not allowed', '<p>Admins only.</p>'));
+      deleteLetter(db, formField(await readBody(req), 'id'));
+      audit(db, { actorEmail: s.member.email, action: 'letter.delete', ip: clientIp(req) });
+      return redirect(res, '/portal/letters');
     }
 
     // Officials — delete a survey response. Admins only.
