@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 2026 Farm Bill (H.R. 11270): What It Does, and What It Means for Colorado — CCGA</title>
+    <meta name="description" content="A plain-language deep dive into H.R. 11270, the Farm, Food, and National Security Act of 2026 — the first full five-year farm bill since 2018. What is in it, what is good, what is not, where Colorado comes out ahead, and what producers can do. With a link to the exact bill text.">
+    <meta property="og:title" content="The 2026 Farm Bill (H.R. 11270): What It Means for Colorado">
+    <meta property="og:description" content="A plain-language deep dive into the Farm, Food, and National Security Act of 2026 — what is in it, what is good, what is not, and what growers can do. With a link to the exact bill text.">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://www.cologrowers.com/Pages/farm-bill-2026.html">
+    <meta property="og:image" content="https://www.cologrowers.com/images/card-farm-bill.jpg">
+    <meta property="og:site_name" content="Colorado Corn Growers Association">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="The 2026 Farm Bill (H.R. 11270): What It Means for Colorado">
+    <meta name="twitter:description" content="A plain-language deep dive into the Farm, Food, and National Security Act of 2026 — what is in it, what is good, what is not, and what growers can do.">
+    <meta name="twitter:image" content="https://www.cologrowers.com/images/card-farm-bill.jpg">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.7;
+            color: #37342f;
+            background-color: #f5f3ee;
+        }
+
+        .navbar {
+            position: sticky;
+            top: 0;
+            width: 100%;
+            background: rgba(27, 26, 23, 0.95);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            padding: 1.2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .nav-logo {
+            font-weight: 600;
+            color: #d3ae5c;
+            font-size: 1.6rem;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #ffffff;
+            font-weight: 400;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #d3ae5c;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #d3ae5c;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .article {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 3rem 2rem 4rem;
+        }
+
+        .article h1 {
+            color: #334539;
+            font-size: 2.5rem;
+            font-weight: 400;
+            line-height: 1.25;
+            margin-bottom: 1rem;
+            letter-spacing: -0.5px;
+        }
+
+        .dateline {
+            color: #5b564f;
+            font-size: 0.95rem;
+            margin-bottom: 2.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid rgba(211, 174, 92, 0.15);
+        }
+
+        .lede {
+            font-size: 1.2rem;
+            color: #3f3b34;
+            margin-bottom: 2.5rem;
+        }
+
+        .article h2 {
+            color: #334539;
+            font-size: 1.6rem;
+            font-weight: 500;
+            margin-top: 2.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .article h3 {
+            color: #2b2924;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-top: 1.75rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .article p {
+            margin-bottom: 1.25rem;
+        }
+
+        .article ul {
+            margin: 0 0 1.5rem 0;
+            padding-left: 1.5rem;
+            list-style: none;
+        }
+
+        .article li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .article li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #a5833b;
+            font-weight: bold;
+        }
+
+        .article a {
+            color: #8a6a22;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .article a:hover {
+            color: #6d5418;
+        }
+
+        .status-callout {
+            background: rgba(106, 137, 113, 0.14);
+            border-left: 4px solid #6a8971;
+            padding: 1.25rem 1.5rem;
+            margin: 1.5rem 0 2rem;
+            border-radius: 4px;
+            color: #2f2c26;
+        }
+
+        .status-callout strong {
+            color: #334539;
+        }
+
+        /* Read-the-bill box */
+        .billbox {
+            background: #334539;
+            color: #e9e4d6;
+            padding: 1.5rem 1.6rem;
+            border-radius: 6px;
+            margin: 0 0 2.5rem;
+        }
+
+        .billbox h2 {
+            color: #d3ae5c;
+            font-size: 1.25rem;
+            margin: 0 0 0.9rem;
+        }
+
+        .billbox ul {
+            margin: 0;
+            padding-left: 1.4rem;
+            list-style: none;
+        }
+
+        .billbox li {
+            position: relative;
+            padding-left: 1.25rem;
+            margin-bottom: 0.6rem;
+        }
+
+        .billbox li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #d3ae5c;
+            font-weight: bold;
+        }
+
+        .billbox a {
+            color: #f0d79a;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        .billbox a:hover { color: #ffffff; }
+
+        .billbox .fineprint {
+            font-size: 0.86rem;
+            color: #c9c3b4;
+            margin: 0.8rem 0 0;
+        }
+
+        /* Good / watch-out verdict boxes */
+        .verdict {
+            padding: 1.1rem 1.4rem;
+            border-radius: 4px;
+            margin: 0 0 1.5rem;
+        }
+
+        .verdict.good {
+            background: rgba(51, 69, 57, 0.08);
+            border-left: 4px solid #334539;
+        }
+
+        .verdict.watch {
+            background: rgba(138, 106, 34, 0.09);
+            border-left: 4px solid #8a6a22;
+        }
+
+        .verdict h3 { margin-top: 0; }
+
+        .disclosure {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: #5b564f;
+            border-top: 1px solid rgba(0, 0, 0, 0.10);
+            padding-top: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .disclosure a { color: #8a6a22; }
+
+        .footer {
+            background: #1b1a17;
+            color: #8c867b;
+            text-align: center;
+            padding: 3rem 1rem;
+            border-top: 1px solid rgba(211, 174, 92, 0.1);
+        }
+
+        .footer p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+                padding: 0 1rem;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1rem 1.5rem;
+            }
+
+            .article {
+                padding: 2rem 1.25rem 3rem;
+            }
+
+            .article h1 {
+                font-size: 1.9rem;
+            }
+
+            .lede {
+                font-size: 1.1rem;
+            }
+
+            .article h2 {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* --- Typography ------------------------------------------------- */
+        h1, h2, h3, h4,
+        .logo, .nav-logo, .member-name, .section-title, .stat-number {
+            font-family: Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', serif;
+            letter-spacing: normal;
+        }
+
+        .nav-logo { font-weight: 600; }
+        .logo { font-weight: 400; }
+
+        /* --- Navigation ------------------------------------------------- */
+        .nav-container { gap: 2rem; }
+        .nav-links { flex-wrap: wrap; justify-content: flex-end; gap: 1.5rem; }
+
+        @media (max-width: 1360px) and (min-width: 769px) {
+            .nav-container { padding: 0 1.5rem; gap: 1.25rem; }
+            .nav-logo { font-size: 1.25rem; }
+            .nav-links { gap: 1.1rem; }
+            .nav-links a { font-size: 0.9rem; }
+        }
+
+        @media (min-width: 1361px) {
+            .nav-logo { font-size: 1.45rem; }
+            .nav-links { gap: 1.2rem; }
+            .nav-links a { font-size: 0.95rem; }
+        }
+
+        @media (max-width: 1270px) and (min-width: 769px) {
+            .nav-logo { font-size: 1.05rem; }
+            .nav-links { gap: 0.72rem; }
+            .nav-links a { font-size: 0.83rem; }
+        }
+
+        /* --- Board Portal link -------------------------------------------- */
+        .nav-links a.nav-portal {
+            color: #d3ae5c;
+            border: 1px solid rgba(211, 174, 92, 0.45);
+            border-radius: 3px;
+            padding: 0.3rem 0.75rem;
+        }
+
+        .nav-links a.nav-portal:hover {
+            color: #1b1a17;
+            background: #d3ae5c;
+        }
+
+        .nav-links a.nav-portal::after { display: none; }
+
+        .standing-note {
+            font-size: 0.88rem;
+            font-style: italic;
+            color: #5b564f;
+            border-top: 1px solid rgba(0, 0, 0, 0.10);
+            padding-top: 1rem;
+            margin-top: 2rem;
+        }
+    </style>
+    <script defer src="/analytics.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">Colorado Corn Growers</div>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="meet-our-board.html">Meet Our Board</a></li>
+                <li><a class="nav-link" href="announcements.html">Announcements</a></li>
+                <li><a href="the-record.html">The Record</a></li>
+                <li><a href="tools.html">Tools</a></li>
+                <li><a href="become-a-sponsor.html">Become a Sponsor</a></li>
+                <li><a href="https://www.ncga.com/membership/join-ncga" target="_blank" rel="noopener">Become a Member</a></li>
+                <li><a href="../index.html#contact">Contact Us</a></li>
+                <li><a class="nav-portal" href="https://ccga-board-portal.onrender.com" target="_blank" rel="noopener">Board Portal</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <article class="article">
+        <h1>The Farm Bill, in Plain Terms: What H.R. 11270 Means for Colorado</h1>
+        <p class="dateline">Posted December 15, 2026</p>
+
+        <div class="status-callout">
+            <strong>Where it stands right now.</strong> The U.S. House passed H.R. 11270, the
+            Farm, Food, and National Security Act of 2026, on <strong>December 11</strong> by a vote of
+            <strong>376&ndash;43</strong>. The Senate cleared a procedural step (cloture on the motion
+            to proceed) on <strong>December 14</strong> by <strong>83&ndash;6</strong>, and leaders say
+            they want a final Senate vote <strong>this week</strong>, before the holiday break. The
+            83&ndash;6 vote only lets debate begin &mdash; it is not final passage. <strong>This is not
+            law yet.</strong> It still needs the Senate&rsquo;s real vote and the President&rsquo;s
+            signature. We will update this page the moment either happens.
+        </div>
+
+        <div class="billbox">
+            <h2>Read the bill yourself</h2>
+            <ul>
+                <li>Full text as passed by the House (engrossed):
+                    <a href="https://www.govinfo.gov/app/details/BILLS-119hr11270eh" target="_blank" rel="noopener">H.R. 11270 (EH) on GovInfo</a></li>
+                <li>Text as received in the Senate:
+                    <a href="https://www.govinfo.gov/content/pkg/BILLS-119hr11270rds/xhtml/BILLS-119hr11270rds.html" target="_blank" rel="noopener">H.R. 11270 (RDS) on GovInfo</a></li>
+                <li>Status, actions and roll-call votes:
+                    <a href="https://www.congress.gov/bill/119th-congress/house-bill/11270" target="_blank" rel="noopener">H.R. 11270 on Congress.gov</a></li>
+                <li>Title-by-title summary from the House Agriculture Committee:
+                    <a href="https://agriculture.house.gov/uploadedfiles/titlesummary_negotiated_ffns26.pdf" target="_blank" rel="noopener">Negotiated FFNS 2026 title summary (PDF)</a></li>
+            </ul>
+            <p class="fineprint">The bill runs roughly 1,371 pages across 12 titles and reauthorizes
+                USDA programs through fiscal year 2031. The links above are the primary documents;
+                everything on this page is our summary of them, and where they disagree, the documents win.</p>
+        </div>
+
+        <p class="lede">For the first time since 2018, Congress is on the edge of passing a full
+            five-year farm bill instead of another stopgap. For Colorado corn that matters for one
+            reason above all the others &mdash; year-round E15 &mdash; and for a second reason that is
+            quieter but just as real: certainty. Here is what is actually in it, what we think is good,
+            what we think is not, and what it changes for an operation in this state.</p>
+
+        <h2>The one-paragraph version</h2>
+
+        <p>H.R. 11270 keeps the farm safety net running through 2031, makes
+            <strong>year-round, nationwide sales of E15</strong> permanent, and pairs those farm
+            provisions with a two-year delay to a looming SNAP cost shift onto the states &mdash; the
+            trade that got Democrats and Republicans to 376&ndash;43. It builds on top of the commodity
+            changes already made in the 2025 reconciliation law (the higher reference prices and the
+            extra base acres), rather than rewriting them. It is a genuinely bipartisan bill, it is not
+            a windfall, and its biggest win for corn country is on the demand side, not the payment side.</p>
+
+        <h2>What is actually in it</h2>
+
+        <h3>Year-round E15, made permanent</h3>
+        <p>The bill folds in the long-sought fix for summer E15. It
+            <strong>permanently authorizes nationwide, year-round sales of 15 percent ethanol
+            blends</strong>, ending the annual scramble for a summer waiver. Reporting notes a governor
+            can opt a state out, but the default flips: E15 is allowed in summer unless a state acts to
+            stop it. For a corn state, a bigger, steadier ethanol market is the single most valuable
+            thing in these 1,371 pages.</p>
+
+        <h3>The commodity safety net, carried forward</h3>
+        <p>The headline reference-price increases that growers have been reading about &mdash; corn&rsquo;s
+            statutory reference price rising from $3.70 to $4.10 a bushel, wheat from $5.50 to $6.35 &mdash;
+            were made by the <strong>2025 reconciliation law</strong>, and they run through the 2031 crop
+            year. H.R. 11270 does not reopen them; it keeps ARC and PLC in place on top of that baseline.
+            It also carries forward the expansion of <strong>base acres</strong> (lifting the cap from 30
+            million to 31.5 million nationally) and raises the maximum <strong>farm operating loan</strong>
+            to <strong>$750,000</strong>. Crop insurance keeps its permanent authority; the deal is
+            reported to add about <strong>$182 million a year</strong> in delivery reimbursements so the
+            program keeps running smoothly.</p>
+
+        <h3>Dairy</h3>
+        <p>The bill <strong>eliminates the Dairy Margin Coverage enrollment fee</strong>, makes the Dairy
+            Forward Pricing Program permanent, reauthorizes the Dairy Indemnity Payment Program and the
+            dairy research and promotion board, and adds new reporting on processing costs and yields. It
+            did not include a Senate idea to make higher DMC coverage levels premium-free.</p>
+
+        <h3>Conservation</h3>
+        <p>The Conservation Reserve Program is reauthorized at <strong>27 million acres</strong> through
+            2031. The House-passed text <strong>cuts EQIP by about $786 million</strong> and moves that
+            money to other conservation programs &mdash; a shift conservation groups, and some senators,
+            have objected to (see below). The bill also <strong>reverses a USDA rule that had ended REAP
+            grants</strong>, the rural energy program a lot of on-farm efficiency projects run through.</p>
+
+        <h3>Nutrition (SNAP)</h3>
+        <p>This is the part that made the bill bipartisan. It <strong>delays by two years</strong> &mdash;
+            from fiscal 2028 to fiscal 2030 &mdash; the point at which states first have to pay a share of
+            SNAP benefit costs, a requirement created by the 2025 reconciliation law. Be clear about what
+            that does and does not do: it postpones one cost shift. It does not reverse the roughly
+            $187 billion in SNAP changes already made in 2025, and it does not undo a separate increase in
+            the states&rsquo; share of SNAP <em>administrative</em> costs.</p>
+
+        <h3>Also in the 1,371 pages</h3>
+        <ul>
+            <li>A framework for future <strong>disaster relief for specialty-crop</strong> producers.</li>
+            <li>Reauthorized <strong>trade promotion, agricultural research and rural development</strong>
+                programs through 2031.</li>
+            <li>New <strong>beef-labeling</strong> provisions, as reported in trade press.</li>
+            <li>Notably <em>left out</em>: a proposed ban on farmland ownership by China and other foreign
+                adversaries did not make the final text.</li>
+        </ul>
+
+        <h2>What is good</h2>
+
+        <div class="verdict good">
+            <h3>The wins we would point to</h3>
+            <ul>
+                <li><strong>Year-round E15 is a real, lasting demand win for corn.</strong> It is the
+                    kind of market expansion that outlasts any single year&rsquo;s payment.</li>
+                <li><strong>Five years of certainty.</strong> After the 2018 bill lapsed and was extended
+                    again and again, a full five-year bill lets growers, lenders and landlords plan
+                    against a known set of rules through 2031.</li>
+                <li><strong>The safety net is preserved, not cut.</strong> ARC, PLC and crop insurance
+                    carry forward on top of the 2025 reference-price increases, and crop insurance delivery
+                    is shored up.</li>
+                <li><strong>It is genuinely bipartisan.</strong> A 376&ndash;43 House vote and an 83&ndash;6
+                    Senate procedural vote are not close calls. A bill that broad is harder to unwind later.</li>
+                <li><strong>REAP is back,</strong> and the dairy fee is gone &mdash; small items that still
+                    put money back on the farm.</li>
+            </ul>
+        </div>
+
+        <h2>What is not &mdash; the honest watch-outs</h2>
+
+        <div class="verdict watch">
+            <h3>Where we would keep our eyes open</h3>
+            <ul>
+                <li><strong>It is not law yet.</strong> One Senate chamber has started; it has not
+                    finished, and the calendar is tight before the holidays.</li>
+                <li><strong>The payment side is not a raise.</strong> The reference-price gains came from
+                    the 2025 law, not this bill. If you were expecting the farm bill itself to lift PLC
+                    rates, it does not &mdash; it keeps what is already there.</li>
+                <li><strong>Conservation funding took a hit.</strong> Moving money out of EQIP drew
+                    objections, and Colorado&rsquo;s own senators have pointed to conservation shortfalls,
+                    including for the Colorado River basin, as a reason for concern.</li>
+                <li><strong>SNAP is postponed, not settled.</strong> The underlying cuts and the state cost
+                    shift are still coming in 2030. That keeps nutrition politics live, and nutrition
+                    politics is what stalls farm bills.</li>
+                <li><strong>Cost and process complaints are real.</strong> Budget hawks argue a bill this
+                    size moved fast and rolled back some 2025 anti-fraud provisions. Reasonable people can
+                    weigh that differently; we would rather you know it than not.</li>
+            </ul>
+        </div>
+
+        <h2>Where Colorado comes out ahead</h2>
+
+        <p>Colorado grows corn on roughly a million and a half acres, a lot of it dryland, and close to
+            two million acres of winter wheat. That mix shapes how this bill lands here.</p>
+
+        <ul>
+            <li><strong>E15 helps our corn without a yield penalty.</strong> Market demand does not care
+                whether an acre is irrigated or dryland. That is the opposite of ARC and PLC, which run off
+                program yields and quietly shortchange a dryland state like ours. A demand win is a clean win
+                for Colorado ground.</li>
+            <li><strong>Wheat growers keep the higher reference price.</strong> At $6.35 a bushel, carried
+                through 2031, the wheat safety net stays put for the two million acres this state plants.</li>
+            <li><strong>Certainty is worth more here.</strong> Thin margins and dryland risk make five years
+                of known rules more valuable, not less, when you are deciding what to plant and how to
+                finance it.</li>
+        </ul>
+
+        <h2>How the American farmer comes out on top</h2>
+
+        <p>Strip away the fights over it and the shape of the deal is this: Congress chose to keep the farm
+            safety net intact, expand the market for the crop farmers already grow, and give the whole sector
+            five years of footing to plan on &mdash; and it did so with votes from both parties. It is not a
+            bonanza, and we are not going to sell it as one. But after years of extensions and brinkmanship,
+            a full, bipartisan, five-year farm bill that grows corn demand and leaves the safety net standing
+            is a win the American farmer can build on.</p>
+
+        <h2>What producers can do now</h2>
+
+        <ul>
+            <li><strong>Finish your ARC/PLC enrollment.</strong> That deadline is the live one:
+                <a href="announcements.html#arc-plc-deadline">2026 enrollment now closes December 18</a>,
+                and an unenrolled farm gets no 2026 payment &mdash; farm bill or no farm bill.</li>
+            <li><strong>Make your voice count while the Senate still has its vote.</strong> If you want this
+                across the finish line, a two-minute call carries weight. Reach Senators Michael Bennet and
+                John Hickenlooper through the U.S. Capitol switchboard at <strong>(202) 224-3121</strong> and
+                ask them to pass the farm bill.</li>
+            <li><strong>Keep your crop insurance decisions on schedule.</strong> The program&rsquo;s authority
+                is permanent; your sales-closing dates are not. Talk to your agent as usual.</li>
+            <li><strong>Watch this page.</strong> We will post the final Senate result and what changes for
+                Colorado as soon as there is a vote to report.</li>
+        </ul>
+
+        <p><a href="october-payments.html">How ARC/PLC actually pays on Colorado ground &rarr;</a><br>
+            <a href="harvest-fuel-relief.html">Harvest Fuel Relief: $11.70 an acre for corn &rarr;</a></p>
+
+        <p class="standing-note">The vote counts, the 376&ndash;43 House passage on December 11 and the
+            83&ndash;6 Senate cloture vote on December 14, are from the
+            <a href="https://www.congress.gov/bill/119th-congress/house-bill/11270" target="_blank" rel="noopener">Congress.gov record for H.R. 11270</a>
+            and the Senate Press Gallery. Provision details are our reading of the
+            <a href="https://www.govinfo.gov/app/details/BILLS-119hr11270eh" target="_blank" rel="noopener">engrossed bill text</a>,
+            the <a href="https://agriculture.house.gov/uploadedfiles/titlesummary_negotiated_ffns26.pdf" target="_blank" rel="noopener">House Agriculture Committee title summary</a>,
+            and contemporaneous reporting from High Plains Journal, Agri-Pulse, DTN and others, checked
+            December 15, 2026. The reference-price and base-acre figures originate in the 2025 reconciliation
+            law (P.L. 119-21); the CBO cost estimates and the criticisms are attributed to CBO, the National
+            Taxpayers Union, and statements by members of Congress. This page is general information, not
+            legal, tax or program advice. CCGA administers no USDA program; enrollment and eligibility are
+            determined by FSA and your crop insurance agent.</p>
+    </article>
+
+    <footer class="footer">
+        <p>&copy; 2026 Colorado Corn Growers Association. Volunteer corn producers fighting for Colorado agriculture.</p>
+        <p>Affiliated with Southwest Council of Agribusiness | 100% Voluntary Support | PO Box 340, Burlington, CO 80807</p>
+        <p>1-877-CO-GROW-9 | office@cologrowers.com</p>
+    </footer>
+<!-- mobile-nav-fix: collapse the nav into a hamburger on phones -->
+<style>
+.nav-toggle{display:none;background:none;border:0;cursor:pointer;padding:.5rem;margin:-.5rem 0;line-height:0;}
+.nav-toggle span{display:block;width:26px;height:2px;background:#d3ae5c;margin:5px 0;transition:transform .3s ease,opacity .3s ease;}
+@media (max-width:768px){
+  .nav-container{flex-wrap:wrap;}
+  .nav-logo{font-size:1.2rem;line-height:1.2;}
+  .nav-toggle{display:block;}
+  .nav-links{display:none;flex-basis:100%;width:100%;flex-direction:column;align-items:flex-start;gap:0;margin-top:.6rem;}
+  .nav-links.open{display:flex;}
+  .nav-links li{width:100%;border-top:1px solid rgba(255,255,255,.08);}
+  .nav-links a{display:block;width:100%;padding:.85rem 0;font-size:1.05rem;}
+  .nav-links a.nav-portal{margin-top:.6rem;}
+  .nav-toggle.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .nav-toggle.open span:nth-child(2){opacity:0;}
+  .nav-toggle.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+}
+</style>
+<script>
+(function(){
+  var bar=document.querySelector('.navbar .nav-container');
+  var links=bar&&bar.querySelector('.nav-links');
+  if(!bar||!links||bar.querySelector('.nav-toggle'))return;
+  var btn=document.createElement('button');
+  btn.className='nav-toggle';btn.type='button';
+  btn.setAttribute('aria-label','Toggle menu');btn.setAttribute('aria-expanded','false');
+  btn.innerHTML='<span></span><span></span><span></span>';
+  links.parentNode.insertBefore(btn,links);
+  function set(open){links.classList.toggle('open',open);btn.classList.toggle('open',open);btn.setAttribute('aria-expanded',open?'true':'false');}
+  btn.addEventListener('click',function(){set(!links.classList.contains('open'));});
+  links.addEventListener('click',function(e){var t=e.target;while(t&&t!==links){if(t.tagName==='A'){set(false);break;}t=t.parentNode;}});
+})();
+</script>
+<!-- /mobile-nav-fix -->
+</body>
+</html>
